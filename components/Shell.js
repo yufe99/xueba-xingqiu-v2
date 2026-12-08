@@ -36,7 +36,10 @@ export default function Shell({ children }) {
   const theme = role === "child" ? themeOf(me?.profile?.grade) : "";
 
   const links = [{ href: "/home", label: "首页" }];
-  if (role === "child") links.push({ href: "/starmap", label: "学霸星图" });
+  if (role === "child") {
+    links.push({ href: "/starmap", label: "学霸星图" });
+    links.push({ href: "/study", label: "🧠 学习台" });
+  }
   links.push({ href: "/catalog", label: "知识目录" });
 
   const name = me?.user?.display_name || me?.user?.displayName || "";
